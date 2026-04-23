@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0E1420;
+  --foreground: #EAF0F6;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* ── Forensic Dashboard Utilities ── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ── Animated progress bar fill ── */
+@layer components {
+  .forensic-bar {
+    @apply h-2 rounded-full transition-all;
+    animation: bar-grow 0.8s ease-out forwards;
+    width: 0%;
+  }
+
+  @keyframes bar-grow {
+    to {
+      width: var(--bar-width);
+    }
+  }
+
+  /* Card stagger entrance */
+  .forensic-card {
+    @apply bg-[#151D2E] rounded-xl border border-[#1E293B] shadow-lg;
+    animation: card-enter 0.4s ease-out both;
+  }
+
+  @keyframes card-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scanline overlay for forensic feel */
+  .scanline-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+  .scanline-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.015) 2px,
+      rgba(255, 255, 255, 0.015) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Glowing badge */
+  .badge-glow-red {
+    box-shadow: 0 0 10px rgba(255, 45, 85, 0.3), inset 0 0 6px rgba(255, 45, 85, 0.1);
+  }
+  .badge-glow-green {
+    box-shadow: 0 0 10px rgba(52, 199, 89, 0.3), inset 0 0 6px rgba(52, 199, 89, 0.1);
+  }
+  .badge-glow-yellow {
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.25), inset 0 0 6px rgba(255, 204, 0, 0.1);
+  }
+
+  /* Timeline block pulse */
+  .timeline-anomaly {
+    animation: anomaly-pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes anomaly-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
